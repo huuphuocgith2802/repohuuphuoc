@@ -1,0 +1,112 @@
+// ==========================================================================
+// Design Tokens — Resend.com Dark Theme System
+// ==========================================================================
+
+// Background & Surface Colors
+$color-bg-primary: #000000;
+$color-bg-secondary: #050507;
+$color-surface: #0c0c0f;
+$color-surface-elevated: #121216;
+$color-surface-code: #08080a;
+$color-surface-glass: rgba(10, 10, 14, 0.78);
+
+// Text Colors
+$color-text-primary: #fdfdfd;
+$color-text-secondary: #a1a1aa;
+$color-text-muted: #71717a;
+$color-text-inverse: #050507;
+
+// Border Colors
+$color-border-subtle: rgba(255, 255, 255, 0.08);
+$color-border-default: rgba(255, 255, 255, 0.14);
+$color-border-strong: rgba(255, 255, 255, 0.24);
+
+// Accent & Status Colors
+$color-accent-white: #ffffff;
+$color-accent-cyan: #38bdf8;
+$color-accent-emerald: #10b981;
+$color-accent-emerald-soft: rgba(16, 185, 129, 0.14);
+$color-accent-amber: #f59e0b;
+$color-accent-amber-soft: rgba(245, 158, 11, 0.14);
+$color-accent-rose: #f43f5e;
+$color-accent-rose-soft: rgba(244, 63, 94, 0.14);
+$color-accent-violet: #a855f7;
+$color-accent-blue: #3b82f6;
+
+// Code Syntax Tokens
+$syntax-keyword: #c084fc;
+$syntax-string: #4ade80;
+$syntax-function: #38bdf8;
+$syntax-property: #e4e4e7;
+$syntax-tag: #60a5fa;
+$syntax-punctuation: #71717a;
+
+// Typography
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+$fs-xs: 0.75rem;      // 12px
+$fs-sm: 0.875rem;     // 14px
+$fs-base: 1rem;       // 16px
+$fs-lg: 1.125rem;     // 18px
+$fs-xl: 1.25rem;      // 20px
+$fs-2xl: 1.5rem;      // 24px
+$fs-3xl: 2rem;        // 32px
+$fs-4xl: 2.5rem;      // 40px
+$fs-5xl: 3.25rem;     // 52px
+$fs-6xl: 4.25rem;     // 68px
+
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-semibold: 600;
+$fw-bold: 700;
+
+$lh-tight: 1.1;
+$lh-normal: 1.5;
+$lh-relaxed: 1.65;
+
+$tracking-tight: -0.035em;
+
+// Spacing Scale
+$space-1: 0.25rem;    // 4px
+$space-2: 0.5rem;     // 8px
+$space-3: 0.75rem;    // 12px
+$space-4: 1rem;       // 16px
+$space-5: 1.25rem;    // 20px
+$space-6: 1.5rem;     // 24px
+$space-8: 2rem;       // 32px
+$space-10: 2.5rem;    // 40px
+$space-12: 3rem;      // 48px
+$space-14: 3.5rem;    // 56px
+$space-16: 4rem;      // 64px
+$space-20: 5rem;      // 80px
+$space-24: 6rem;      // 96px
+$space-28: 7rem;      // 112px
+
+$container-max-width: 1200px;
+$header-height: 64px;
+
+// Border Radius
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+$radius-xl: 20px;
+$radius-full: 9999px;
+
+// Shadows & Transitions
+$shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+$shadow-elevated: 0 1px 0 0 rgba(255, 255, 255, 0.08) inset, 0 24px 64px -16px rgba(0, 0, 0, 0.9);
+$transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+$transition-base: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+
+// Z-Index Layers
+$z-base: 1;
+$z-dropdown: 50;
+$z-header: 100;
+$z-drawer: 120;
+
+// Responsive Breakpoints
+$bp-mobile-max: 767px;
+$bp-tablet-min: 768px;
+$bp-tablet-max: 1024px;
+$bp-desktop-min: 1025px;

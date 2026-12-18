@@ -1,0 +1,262 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  overflow: clip;
+  padding-top: $space-14;
+  padding-bottom: $space-16;
+
+  @include respond-to(tablet) {
+    padding-top: $space-20;
+    padding-bottom: $space-24;
+  }
+
+  @include respond-to(desktop) {
+    padding-top: $space-24;
+    padding-bottom: $space-28;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 70%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 64px 64px, 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 40%, transparent 100%);
+  }
+
+  &__container {
+    @include container;
+    position: relative;
+    z-index: $z-base;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: $space-12;
+
+    @include respond-to(desktop) {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: $space-10;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    @include respond-to(desktop) {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  &__badge {
+    @include flex-center;
+    @include focus-ring;
+    gap: $space-2;
+    padding: 5px $space-3 5px 6px;
+    margin-bottom: $space-6;
+    border-radius: $radius-full;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid $color-border-default;
+    font-size: $fs-xs;
+    color: $color-text-secondary;
+    transition: border-color $transition-fast, background-color $transition-fast;
+
+    &:hover {
+      border-color: $color-border-strong;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  &__badge-tag {
+    @include flex-center;
+    gap: 4px;
+    padding: 2px $space-2;
+    border-radius: $radius-full;
+    background-color: rgba(56, 189, 248, 0.16);
+    color: $color-accent-cyan;
+    font-weight: $fw-semibold;
+    font-size: 11px;
+  }
+
+  &__badge-text {
+    color: $color-text-primary;
+    font-weight: $fw-medium;
+  }
+
+  &__badge-arrow {
+    color: $color-text-muted;
+  }
+
+  &__title {
+    @include gradient-text(#ffffff, rgba(255, 255, 255, 0.68));
+    font-size: 2.5rem;
+    font-weight: $fw-semibold;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: $space-5;
+    max-width: 14ch;
+
+    @include respond-to(tablet) {
+      font-size: 3.5rem;
+    }
+
+    @include respond-to(desktop) {
+      font-size: 4.35rem;
+    }
+  }
+
+  &__subtitle {
+    font-size: $fs-base;
+    line-height: $lh-relaxed;
+    color: $color-text-secondary;
+    max-width: 52ch;
+    margin-bottom: $space-8;
+
+    @include respond-to(tablet-up) {
+      font-size: $fs-lg;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    margin-bottom: $space-5;
+
+    @include respond-to(desktop) {
+      justify-content: flex-start;
+    }
+  }
+
+  &__cta--primary {
+    @include button-primary;
+    padding: $space-3 $space-6;
+  }
+
+  &__cta--secondary {
+    @include button-secondary;
+    padding: $space-3 $space-6;
+  }
+
+  &__note {
+    font-size: $fs-xs;
+    color: $color-text-muted;
+  }
+
+  &__visual {
+    @include flex-center;
+    position: relative;
+    min-height: 240px;
+
+    @include respond-to(tablet) {
+      min-height: 300px;
+    }
+
+    @include respond-to(desktop) {
+      min-height: 360px;
+    }
+  }
+
+  &__glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(56, 189, 248, 0.08) 38%,
+      rgba(0, 0, 0, 0) 70%
+    );
+    filter: blur(22px);
+    animation: pulseGlow 6s ease-in-out infinite;
+    pointer-events: none;
+
+    @include respond-to(desktop) {
+      width: 380px;
+      height: 380px;
+    }
+  }
+
+  &__stage {
+    --cube-size: 132px;
+    --cube-half: 66px;
+    perspective: 900px;
+    animation: floatCube 6s ease-in-out infinite;
+
+    @include respond-to(tablet) {
+      --cube-size: 162px;
+      --cube-half: 81px;
+    }
+
+    @include respond-to(desktop) {
+      --cube-size: 192px;
+      --cube-half: 96px;
+    }
+  }
+
+  &__cube {
+    position: relative;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    transform-style: preserve-3d;
+    transform: rotateX(-30deg) rotateY(40deg);
+    transition: transform $transition-base;
+
+    &:hover {
+      transform: rotateX(-24deg) rotateY(48deg) scale(1.03);
+    }
+  }
+
+  &__face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    background-color: #050507;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    backface-visibility: hidden;
+  }
+
+  &__face--top {
+    transform: rotateX(90deg) translateZ(var(--cube-half));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(20, 20, 26, 0.95));
+  }
+
+  &__face--left {
+    transform: rotateY(-90deg) translateZ(var(--cube-half));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 10, 14, 0.98));
+  }
+
+  &__face--right {
+    transform: translateZ(var(--cube-half));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(6, 6, 9, 0.98));
+  }
+
+  &__tile {
+    border-radius: 5px;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(16, 16, 20, 0.92) 55%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+  }
+}

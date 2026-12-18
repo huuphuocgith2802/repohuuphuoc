@@ -1,0 +1,166 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  border-top: 1px solid $color-border-subtle;
+  background-color: $color-bg-secondary;
+  padding-top: $space-14;
+  padding-bottom: $space-10;
+
+  &__container {
+    @include container;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-10;
+    padding-bottom: $space-12;
+    border-bottom: 1px solid $color-border-subtle;
+
+    @include respond-to(desktop) {
+      grid-template-columns: 1.2fr 2.8fr;
+      gap: $space-12;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-4;
+  }
+
+  &__logo {
+    @include flex-center;
+    @include focus-ring;
+    gap: $space-2;
+    font-size: $fs-base;
+    font-weight: $fw-semibold;
+    color: $color-text-primary;
+    border-radius: $radius-sm;
+  }
+
+  &__address {
+    font-size: $fs-xs;
+    line-height: $lh-relaxed;
+    color: $color-text-muted;
+  }
+
+  &__status {
+    @include flex-center;
+    gap: $space-2;
+    padding: 5px $space-3;
+    border-radius: $radius-full;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.03);
+    font-size: $fs-xs;
+    color: $color-text-secondary;
+  }
+
+  &__status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: $color-accent-emerald;
+    animation: statusPulse 2.4s ease-out infinite;
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__social-link {
+    @include flex-center;
+    @include focus-ring;
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+    color: $color-text-secondary;
+    transition: color $transition-fast, border-color $transition-fast, background-color $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+      border-color: $color-border-strong;
+      background-color: rgba(255, 255, 255, 0.07);
+    }
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-8 $space-6;
+
+    @include respond-to(tablet-up) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__column-title {
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    color: $color-text-primary;
+  }
+
+  &__column-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__link {
+    @include focus-ring;
+    font-size: $fs-xs;
+    color: $color-text-muted;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+
+  &__bottom {
+    padding-top: $space-6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-4;
+
+    @include respond-to(tablet-up) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__copyright {
+    font-size: $fs-xs;
+    color: $color-text-muted;
+  }
+
+  &__compliance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__compliance-badge {
+    padding: 3px $space-2;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+}

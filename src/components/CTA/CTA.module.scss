@@ -1,0 +1,83 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.cta {
+  position: relative;
+  overflow: clip;
+  padding-block: $space-20;
+  border-top: 1px solid $color-border-subtle;
+
+  @include respond-to(tablet) {
+    padding-block: $space-24;
+  }
+
+  @include respond-to(desktop) {
+    padding-block: $space-28;
+  }
+
+  &__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 65% 55% at 50% 100%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(56, 189, 248, 0.06) 45%,
+      rgba(0, 0, 0, 0) 75%
+    );
+    pointer-events: none;
+  }
+
+  &__container {
+    @include container;
+    position: relative;
+    z-index: $z-base;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__title {
+    @include gradient-text(#ffffff, rgba(255, 255, 255, 0.62));
+    font-size: $fs-3xl;
+    font-weight: $fw-semibold;
+    letter-spacing: $tracking-tight;
+    line-height: 1.08;
+    margin-bottom: $space-5;
+
+    @include respond-to(tablet) {
+      font-size: $fs-5xl;
+    }
+
+    @include respond-to(desktop) {
+      font-size: $fs-6xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: $fs-base;
+    color: $color-text-secondary;
+    max-width: 44ch;
+    margin-bottom: $space-8;
+
+    @include respond-to(tablet-up) {
+      font-size: $fs-lg;
+    }
+  }
+
+  &__actions {
+    @include flex-center;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+
+  &__button--primary {
+    @include button-primary;
+    padding: $space-3 $space-6;
+  }
+
+  &__button--secondary {
+    @include button-secondary;
+    padding: $space-3 $space-6;
+  }
+}
