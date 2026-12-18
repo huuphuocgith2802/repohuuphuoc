@@ -4,25 +4,52 @@
 .cta {
   position: relative;
   overflow: clip;
-  padding-block: $space-20;
+  padding-block: $space-24;
   border-top: 1px solid $color-border-subtle;
 
   @include respond-to(tablet) {
-    padding-block: $space-24;
+    padding-block: $space-28;
   }
 
   @include respond-to(desktop) {
-    padding-block: $space-28;
+    padding-top: $space-28;
+    padding-bottom: 8.5rem;
+  }
+
+  &__grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 65% 65% at 50% 60%, #000 10%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 65% 65% at 50% 60%, #000 10%, transparent 80%);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  &__horizon {
+    position: absolute;
+    left: 50%;
+    bottom: -420px;
+    width: 140%;
+    min-width: 960px;
+    height: 520px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.14) 0%, #000000 42%);
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 -24px 90px rgba(56, 189, 248, 0.16);
+    pointer-events: none;
   }
 
   &__glow {
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      ellipse 65% 55% at 50% 100%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(56, 189, 248, 0.06) 45%,
-      rgba(0, 0, 0, 0) 75%
+      ellipse 60% 45% at 50% 100%,
+      $glow-ambient-silver 0%,
+      rgba(56, 189, 248, 0.08) 45%,
+      transparent 75%
     );
     pointer-events: none;
   }
@@ -37,21 +64,23 @@
     align-items: center;
   }
 
-  &__title {
-    @include gradient-text(#ffffff, rgba(255, 255, 255, 0.62));
-    font-size: $fs-3xl;
+  &__eyebrow {
+    display: inline-block;
+    margin-bottom: $space-4;
+    font-size: $fs-xs;
     font-weight: $fw-semibold;
-    letter-spacing: $tracking-tight;
-    line-height: 1.08;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $color-accent-cyan;
+  }
+
+  &__title {
+    @include display-heading(2.85rem, 4rem, 4.75rem);
     margin-bottom: $space-5;
+  }
 
-    @include respond-to(tablet) {
-      font-size: $fs-5xl;
-    }
-
-    @include respond-to(desktop) {
-      font-size: $fs-6xl;
-    }
+  &__title-em {
+    font-style: italic;
   }
 
   &__subtitle {
@@ -71,13 +100,25 @@
     gap: $space-3;
   }
 
+  &__arrow {
+    transition: transform $transition-fast;
+  }
+
   &__button--primary {
     @include button-primary;
     padding: $space-3 $space-6;
+
+    &:hover .cta__arrow {
+      transform: translateX(3px);
+    }
   }
 
   &__button--secondary {
     @include button-secondary;
     padding: $space-3 $space-6;
+
+    &:hover .cta__arrow {
+      transform: translateX(3px);
+    }
   }
 }

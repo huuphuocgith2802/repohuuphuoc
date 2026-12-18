@@ -2,10 +2,22 @@
 @use '../../styles/mixins' as *;
 
 .trusted {
+  position: relative;
   border-top: 1px solid $color-border-subtle;
   border-bottom: 1px solid $color-border-subtle;
   padding-block: $space-12;
   background-color: $color-bg-secondary;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: $color-specular-line;
+    pointer-events: none;
+  }
 
   @include respond-to(tablet-up) {
     padding-block: $space-14;
@@ -48,20 +60,21 @@
     border-radius: $radius-lg;
     border: 1px solid transparent;
     color: $color-text-secondary;
-    opacity: 0.74;
-    transition: opacity $transition-fast, border-color $transition-fast, background-color $transition-fast, color $transition-fast;
+    opacity: 0.72;
+    transition: opacity $transition-fast, border-color $transition-fast, background-color $transition-fast, color $transition-fast, transform $transition-fast;
 
     &:hover {
       opacity: 1;
       color: $color-text-primary;
-      background-color: rgba(255, 255, 255, 0.03);
+      background-color: rgba(255, 255, 255, 0.035);
       border-color: $color-border-subtle;
+      transform: translateY(-1px);
     }
   }
 
   &__name {
     font-size: $fs-sm;
     font-weight: $fw-semibold;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 }

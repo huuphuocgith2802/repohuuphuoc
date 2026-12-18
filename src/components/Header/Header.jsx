@@ -42,12 +42,19 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 12);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0);
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -89,7 +96,7 @@ export default function Header() {
       <header className={`${styles.header} ${isScrolled ? styles['header--scrolled'] : ''}`}>
         <div className={styles.header__container}>
           <a href="#hero" className={styles.header__brand} onClick={closeMenus} aria-label="Resend Home">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" fill="#ffffff" />
               <path
                 d="M7.5 7.5h5.2c1.9 0 3.1 1.1 3.1 2.7 0 1.3-.8 2.2-2.1 2.5l2.3 3.8h-2.3l-2-3.4H9.6v3.4H7.5V7.5zm2.1 1.7v2.3h2.9c.8 0 1.3-.4 1.3-1.15 0-.75-.5-1.15-1.3-1.15H9.6z"
@@ -138,6 +145,10 @@ export default function Header() {
                       </a>
                     );
                   })}
+                  <div className={styles['header__panel-footer']}>
+                    <span className={styles['header__panel-dot']} aria-hidden="true" />
+                    <span>All APIs Operational &middot; 99.99% uptime</span>
+                  </div>
                 </div>
               )}
             </div>
@@ -167,6 +178,13 @@ export default function Header() {
           >
             {isDrawerOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
+        </div>
+
+        <div className={styles.header__progress} aria-hidden="true">
+          <span
+            className={styles['header__progress-bar']}
+            style={{ width: `${scrollProgress}%` }}
+          />
         </div>
       </header>
 

@@ -64,8 +64,8 @@
   }
 }
 
-// Visual Surfaces & Buttons
-@mixin gradient-text($from: #ffffff, $to: rgba(255, 255, 255, 0.64)) {
+// Typography & Editorial Display Headings
+@mixin gradient-text($from: #ffffff, $to: rgba(255, 255, 255, 0.62)) {
   background: linear-gradient(180deg, $from 0%, $to 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -73,13 +73,67 @@
   color: $from;
 }
 
+@mixin display-heading($size-mobile: 2.35rem, $size-tablet: 3.15rem, $size-desktop: 3.85rem) {
+  @include gradient-text(#ffffff, rgba(255, 255, 255, 0.62));
+  font-family: $font-display;
+  font-size: $size-mobile;
+  font-weight: $fw-regular;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+
+  @include respond-to(tablet) {
+    font-size: $size-tablet;
+  }
+
+  @include respond-to(desktop) {
+    font-size: $size-desktop;
+  }
+}
+
+// Glossy Surfaces & Icon Tiles
+@mixin icon-tile {
+  @include flex-center;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  margin-inline: auto;
+  margin-bottom: $space-5;
+  border-radius: $radius-lg;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: 1px solid $color-border-default;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.22) inset,
+    0 16px 32px -10px rgba(0, 0, 0, 0.9);
+  color: $color-text-primary;
+}
+
 @mixin card-surface {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.012) 100%);
+  position: relative;
   background-color: $color-surface;
+  background-image:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), $color-surface-spotlight 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.01) 100%);
   border: 1px solid $color-border-subtle;
   border-radius: $radius-xl;
   box-shadow: $shadow-card;
-  transition: border-color $transition-base, background-color $transition-base;
+  transition: border-color $transition-base, background-color $transition-base, transform $transition-base;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: $color-specular-line;
+    opacity: 0.7;
+    pointer-events: none;
+  }
 
   &:hover {
     border-color: $color-border-strong;
@@ -100,19 +154,20 @@
   gap: $space-2;
   padding: $space-3 $space-5;
   border-radius: $radius-full;
-  background-color: $color-accent-white;
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
   color: $color-text-inverse;
   font-size: $fs-sm;
   font-weight: $fw-semibold;
   line-height: 1;
-  border: 1px solid $color-accent-white;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 20px -8px rgba(255, 255, 255, 0.3);
   cursor: pointer;
   white-space: nowrap;
-  transition: transform $transition-fast, background-color $transition-fast, box-shadow $transition-fast;
+  transition: transform $transition-fast, filter $transition-fast, box-shadow $transition-fast;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 0 24px rgba(255, 255, 255, 0.24);
+    filter: brightness(1.04);
+    box-shadow: 0 0 28px rgba(255, 255, 255, 0.28);
   }
 
   &:active {

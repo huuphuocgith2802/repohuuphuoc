@@ -10,6 +10,8 @@ import {
   Smartphone,
   Sun,
   Moon,
+  Send,
+  ShieldCheck,
 } from 'lucide-react';
 import styles from './InteractiveDemo.module.scss';
 
@@ -19,9 +21,7 @@ const SDK_SNIPPETS = [
     label: 'Node.js',
     filename: 'send-email.ts',
     latency: '42ms',
-    response: `{
-  "id": "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794"
-}`,
+    responseId: '49a3999c-0ce1-4ea6-ab68-afcd6dc2e794',
     raw: `import { Resend } from 'resend';
 
 const resend = new Resend('re_xxxxxxxxx');
@@ -92,9 +92,7 @@ await resend.emails.send({
     label: 'Python',
     filename: 'send_email.py',
     latency: '45ms',
-    response: `{
-  "id": "e14b72d0-5a21-41f9-b044-92d8f30a6e51"
-}`,
+    responseId: 'e14b72d0-5a21-41f9-b044-92d8f30a6e51',
     raw: `import resend
 
 resend.api_key = "re_xxxxxxxxx"
@@ -156,9 +154,7 @@ email = resend.Emails.send({
     label: 'Go',
     filename: 'main.go',
     latency: '36ms',
-    response: `{
-  "id": "32d810f2-4c77-46a2-8e33-0d1c9844e719"
-}`,
+    responseId: '32d810f2-4c77-46a2-8e33-0d1c9844e719',
     raw: `client := resend.NewClient("re_xxxxxxxxx")
 
 params := &resend.SendEmailRequest{
@@ -222,9 +218,7 @@ sent, _ := client.Emails.Send(params)`,
     label: 'Ruby',
     filename: 'mailer.rb',
     latency: '48ms',
-    response: `{
-  "id": "b7c09a1e-88f4-4c03-a95c-1f27d9b004a2"
-}`,
+    responseId: 'b7c09a1e-88f4-4c03-a95c-1f27d9b004a2',
     raw: `require "resend"
 
 Resend.api_key = "re_xxxxxxxxx"
@@ -280,9 +274,7 @@ Resend::Emails.send({
     label: 'PHP',
     filename: 'send.php',
     latency: '51ms',
-    response: `{
-  "id": "19f7c34a-91d4-4e82-98c0-4a1e72b90c11"
-}`,
+    responseId: '19f7c34a-91d4-4e82-98c0-4a1e72b90c11',
     raw: `$resend = Resend::client('re_xxxxxxxxx');
 
 $resend->emails->send([
@@ -339,9 +331,7 @@ $resend->emails->send([
     label: 'REST',
     filename: 'send-email.sh',
     latency: '39ms',
-    response: `{
-  "id": "c48102a7-63e1-49d0-b3d1-7f8a109c33f0"
-}`,
+    responseId: 'c48102a7-63e1-49d0-b3d1-7f8a109c33f0',
     raw: `curl -X POST 'https://api.resend.com/emails' \\
   -H 'Authorization: Bearer re_xxxxxxxxx' \\
   -H 'Content-Type: application/json' \\
@@ -575,15 +565,17 @@ const EMAIL_TEMPLATES = [
 ];
 
 export default function InteractiveDemo() {
-  const [mode, setMode] = useState('sdk'); // 'sdk' | 'react-email'
+  const [mode, setMode] = useState('sdk');
   const [activeLang, setActiveLang] = useState(SDK_SNIPPETS[0].id);
   const [copied, setCopied] = useState(false);
-  const [runState, setRunState] = useState('idle'); // 'idle' | 'sending' | 'done'
+  const [copiedId, setCopiedId] = useState(false);
+  const [runState, setRunState] = useState('idle');
 
   const [templateId, setTemplateId] = useState(EMAIL_TEMPLATES[0].id);
   const [previewWidth, setPreviewWidth] = useState('desktop');
   const [previewTheme, setPreviewTheme] = useState('light');
   const [mobilePane, setMobilePane] = useState('preview');
+  const [previewSent, setPreviewSent] = useState(false);
 
   const snippet = SDK_SNIPPETS.find((item) => item.id === activeLang) || SDK_SNIPPETS[0];
   const template = EMAIL_TEMPLATES.find((item) => item.id === templateId) || EMAIL_TEMPLATES[0];
@@ -591,6 +583,7 @@ export default function InteractiveDemo() {
   const handleLangSelect = (id) => {
     setActiveLang(id);
     setCopied(false);
+    setCopiedId(false);
     setRunState('idle');
   };
 
@@ -604,15 +597,35 @@ export default function InteractiveDemo() {
     setTimeout(() => setCopied(false), 1800);
   };
 
+  const handleCopyId = async () => {
+    try {
+      await navigator.clipboard.writeText(snippet.responseId);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+    setCopiedId(true);
+    setTimeout(() => setCopiedId(false), 1600);
+  };
+
   const handleRunTest = () => {
     if (runState === 'sending') return;
+    setCopiedId(false);
     setRunState('sending');
-    setTimeout(() => setRunState('done'), 300);
+    setTimeout(() => setRunState('done'), 320);
+  };
+
+  const handleSendPreview = () => {
+    setPreviewSent(true);
+    setTimeout(() => setPreviewSent(false), 1800);
   };
 
   return (
     <section id="demo" className={styles.demo}>
       <div className={styles.demo__container}>
+        <div className={styles['demo__icon-tile']} aria-hidden="true">
+          <Terminal size={22} />
+        </div>
+
         <header className={styles.demo__header}>
           <span className={styles.demo__eyebrow}>Interactive Playground</span>
           <h2 className={styles.demo__title}>Integrate this morning</h2>
@@ -671,222 +684,280 @@ export default function InteractiveDemo() {
               })}
             </div>
 
-            <div className={styles.demo__window}>
-              <div className={styles.demo__bar}>
-                <div className={styles['demo__bar-left']}>
-                  <span className={styles.demo__dots} aria-hidden="true">
-                    <i className={styles.demo__dot} />
-                    <i className={styles.demo__dot} />
-                    <i className={styles.demo__dot} />
-                  </span>
-                  <span className={styles.demo__filename}>{snippet.filename}</span>
-                </div>
-
-                <div className={styles['demo__bar-actions']}>
-                  <button
-                    type="button"
-                    className={styles['demo__action-btn']}
-                    onClick={handleCopy}
-                    aria-label="Copy code"
-                  >
-                    {copied ? <Check size={14} /> : <Copy size={14} />}
-                    <span>{copied ? 'Copied' : 'Copy'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={styles['demo__action-btn--run']}
-                    onClick={handleRunTest}
-                  >
-                    {runState === 'sending' ? <Loader2 size={14} /> : <Play size={14} />}
-                    <span>{runState === 'sending' ? 'Sending...' : 'Run Test'}</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.demo__code}>
-                <pre className={styles.demo__pre}>
-                  <code>
-                    {snippet.lines.map((tokens, idx) => (
-                      <span key={`${snippet.id}-${idx}`} className={styles.demo__line}>
-                        <span className={styles['demo__line-num']}>{idx + 1}</span>
-                        <span>
-                          {tokens.length === 0
-                            ? '\u00A0'
-                            : tokens.map((token, tIdx) => (
-                                <span
-                                  key={`${idx}-${tIdx}`}
-                                  className={styles[`demo__token--${token.type}`]}
-                                >
-                                  {token.text}
-                                </span>
-                              ))}
-                        </span>
-                      </span>
-                    ))}
-                  </code>
-                </pre>
-              </div>
-
-              {runState === 'done' && (
-                <div className={styles.demo__response} role="status">
-                  <div className={styles['demo__response-meta']}>
-                    <span className={styles['demo__status-ok']}>200 OK</span>
-                    <span className={styles.demo__latency}>{snippet.latency}</span>
+            <div className={styles.demo__shell}>
+              <div className={styles.demo__glow} aria-hidden="true" />
+              <div className={styles.demo__window}>
+                {runState === 'sending' && (
+                  <div className={styles['demo__loading-bar']} aria-hidden="true" />
+                )}
+                <div className={styles.demo__bar}>
+                  <div className={styles['demo__bar-left']}>
+                    <span className={styles.demo__dots} aria-hidden="true">
+                      <i className={styles.demo__dot} />
+                      <i className={styles.demo__dot} />
+                      <i className={styles.demo__dot} />
+                    </span>
+                    <span className={styles.demo__filename}>{snippet.filename}</span>
                   </div>
-                  <pre className={styles['demo__response-json']}>{snippet.response}</pre>
+
+                  <div className={styles['demo__bar-actions']}>
+                    <button
+                      type="button"
+                      className={styles['demo__action-btn']}
+                      onClick={handleCopy}
+                      aria-label="Copy code"
+                    >
+                      {copied ? <Check size={14} /> : <Copy size={14} />}
+                      <span>{copied ? 'Copied' : 'Copy'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={styles['demo__action-btn--run']}
+                      onClick={handleRunTest}
+                    >
+                      {runState === 'sending' ? (
+                        <Loader2 size={14} className={styles.demo__spinner} />
+                      ) : (
+                        <Play size={14} />
+                      )}
+                      <span>{runState === 'sending' ? 'Sending...' : 'Run Test'}</span>
+                    </button>
+                  </div>
                 </div>
-              )}
+
+                <div className={styles.demo__code}>
+                  <pre className={styles.demo__pre}>
+                    <code>
+                      {snippet.lines.map((tokens, idx) => (
+                        <span key={`${snippet.id}-${idx}`} className={styles.demo__line}>
+                          <span className={styles['demo__line-num']}>{idx + 1}</span>
+                          <span>
+                            {tokens.length === 0
+                              ? '\u00A0'
+                              : tokens.map((token, tIdx) => (
+                                  <span
+                                    key={`${idx}-${tIdx}`}
+                                    className={styles[`demo__token--${token.type}`]}
+                                  >
+                                    {token.text}
+                                  </span>
+                                ))}
+                          </span>
+                        </span>
+                      ))}
+                    </code>
+                  </pre>
+                </div>
+
+                {runState === 'done' && (
+                  <div className={styles.demo__response} role="status">
+                    <div className={styles['demo__response-top']}>
+                      <div className={styles['demo__response-meta']}>
+                        <span className={styles['demo__status-ok']}>200 OK</span>
+                        <span className={styles.demo__latency}>{snippet.latency}</span>
+                      </div>
+                      <button
+                        type="button"
+                        className={styles['demo__action-btn']}
+                        onClick={handleCopyId}
+                      >
+                        {copiedId ? <Check size={12} /> : <Copy size={12} />}
+                        <span>{copiedId ? 'Copied ID' : 'Copy ID'}</span>
+                      </button>
+                    </div>
+                    <pre className={styles['demo__response-json']}>
+                      <span className={styles['demo__token--punctuation']}>{'{\n  '}</span>
+                      <span className={styles['demo__token--property']}>&quot;id&quot;</span>
+                      <span className={styles['demo__token--punctuation']}>: </span>
+                      <span className={styles['demo__token--string']}>
+                        &quot;{snippet.responseId}&quot;
+                      </span>
+                      <span className={styles['demo__token--punctuation']}>{'\n}'}</span>
+                    </pre>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         ) : (
-          <div className={styles.demo__window}>
-            <div className={styles.demo__bar}>
-              <div className={styles.demo__templates} role="tablist" aria-label="Email templates">
-                {EMAIL_TEMPLATES.map((tpl) => {
-                  const isActive = tpl.id === template.id;
-                  return (
+          <div className={styles.demo__shell}>
+            <div className={styles.demo__glow} aria-hidden="true" />
+            <div className={styles.demo__window}>
+              <div className={styles.demo__bar}>
+                <div className={styles.demo__templates} role="tablist" aria-label="Email templates">
+                  {EMAIL_TEMPLATES.map((tpl) => {
+                    const isActive = tpl.id === template.id;
+                    return (
+                      <button
+                        key={tpl.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`${styles.demo__tpl} ${
+                          isActive ? styles['demo__tpl--active'] : ''
+                        }`}
+                        onClick={() => setTemplateId(tpl.id)}
+                      >
+                        {tpl.name}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className={styles.demo__controls}>
+                  <div className={styles['demo__pane-switch']} role="group" aria-label="Mobile pane view">
                     <button
-                      key={tpl.id}
                       type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`${styles.demo__tpl} ${
-                        isActive ? styles['demo__tpl--active'] : ''
+                      className={`${styles['demo__ctrl-btn']} ${
+                        mobilePane === 'code' ? styles['demo__ctrl-btn--active'] : ''
                       }`}
-                      onClick={() => setTemplateId(tpl.id)}
+                      onClick={() => setMobilePane('code')}
                     >
-                      {tpl.name}
+                      Code
                     </button>
-                  );
-                })}
-              </div>
+                    <button
+                      type="button"
+                      className={`${styles['demo__ctrl-btn']} ${
+                        mobilePane === 'preview' ? styles['demo__ctrl-btn--active'] : ''
+                      }`}
+                      onClick={() => setMobilePane('preview')}
+                    >
+                      Preview
+                    </button>
+                  </div>
 
-              <div className={styles.demo__controls}>
-                <div className={styles['demo__pane-switch']} role="group" aria-label="Mobile pane view">
-                  <button
-                    type="button"
-                    className={`${styles['demo__ctrl-btn']} ${
-                      mobilePane === 'code' ? styles['demo__ctrl-btn--active'] : ''
-                    }`}
-                    onClick={() => setMobilePane('code')}
-                  >
-                    Code
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles['demo__ctrl-btn']} ${
-                      mobilePane === 'preview' ? styles['demo__ctrl-btn--active'] : ''
-                    }`}
-                    onClick={() => setMobilePane('preview')}
-                  >
-                    Preview
-                  </button>
-                </div>
+                  <div className={styles['demo__ctrl-group']} role="group" aria-label="Email viewport">
+                    <button
+                      type="button"
+                      className={`${styles['demo__ctrl-btn']} ${
+                        previewWidth === 'desktop' ? styles['demo__ctrl-btn--active'] : ''
+                      }`}
+                      onClick={() => setPreviewWidth('desktop')}
+                      aria-label="Desktop email preview"
+                    >
+                      <Monitor size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className={`${styles['demo__ctrl-btn']} ${
+                        previewWidth === 'mobile' ? styles['demo__ctrl-btn--active'] : ''
+                      }`}
+                      onClick={() => setPreviewWidth('mobile')}
+                      aria-label="Mobile email preview"
+                    >
+                      <Smartphone size={14} />
+                    </button>
+                  </div>
 
-                <div className={styles['demo__ctrl-group']} role="group" aria-label="Email viewport">
-                  <button
-                    type="button"
-                    className={`${styles['demo__ctrl-btn']} ${
-                      previewWidth === 'desktop' ? styles['demo__ctrl-btn--active'] : ''
-                    }`}
-                    onClick={() => setPreviewWidth('desktop')}
-                    aria-label="Desktop email preview"
-                  >
-                    <Monitor size={14} />
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles['demo__ctrl-btn']} ${
-                      previewWidth === 'mobile' ? styles['demo__ctrl-btn--active'] : ''
-                    }`}
-                    onClick={() => setPreviewWidth('mobile')}
-                    aria-label="Mobile email preview"
-                  >
-                    <Smartphone size={14} />
-                  </button>
-                </div>
+                  <div className={styles['demo__ctrl-group']} role="group" aria-label="Email theme">
+                    <button
+                      type="button"
+                      className={`${styles['demo__ctrl-btn']} ${
+                        previewTheme === 'light' ? styles['demo__ctrl-btn--active'] : ''
+                      }`}
+                      onClick={() => setPreviewTheme('light')}
+                      aria-label="Light email theme"
+                    >
+                      <Sun size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className={`${styles['demo__ctrl-btn']} ${
+                        previewTheme === 'dark' ? styles['demo__ctrl-btn--active'] : ''
+                      }`}
+                      onClick={() => setPreviewTheme('dark')}
+                      aria-label="Dark email theme"
+                    >
+                      <Moon size={14} />
+                    </button>
+                  </div>
 
-                <div className={styles['demo__ctrl-group']} role="group" aria-label="Email theme">
                   <button
                     type="button"
-                    className={`${styles['demo__ctrl-btn']} ${
-                      previewTheme === 'light' ? styles['demo__ctrl-btn--active'] : ''
-                    }`}
-                    onClick={() => setPreviewTheme('light')}
-                    aria-label="Light email theme"
+                    className={styles['demo__action-btn--run']}
+                    onClick={handleSendPreview}
                   >
-                    <Sun size={14} />
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles['demo__ctrl-btn']} ${
-                      previewTheme === 'dark' ? styles['demo__ctrl-btn--active'] : ''
-                    }`}
-                    onClick={() => setPreviewTheme('dark')}
-                    aria-label="Dark email theme"
-                  >
-                    <Moon size={14} />
+                    {previewSent ? <Check size={13} /> : <Send size={13} />}
+                    <span>{previewSent ? 'Preview Sent' : 'Send Preview'}</span>
                   </button>
                 </div>
               </div>
-            </div>
 
-            <div className={styles.demo__split}>
-              <div
-                className={`${styles['demo__code-pane']} ${
-                  mobilePane === 'code' ? styles['demo__pane--visible'] : ''
-                }`}
-              >
-                <div className={styles['demo__pane-head']}>
-                  <span>{template.filename}</span>
-                  <span>React Email</span>
-                </div>
-                <pre className={styles.demo__pre}>
-                  <code>
-                    {template.codeLines.map((tokens, idx) => (
-                      <span key={`${template.id}-${idx}`} className={styles.demo__line}>
-                        <span className={styles['demo__line-num']}>{idx + 1}</span>
-                        <span>
-                          {tokens.length === 0
-                            ? '\u00A0'
-                            : tokens.map((token, tIdx) => (
-                                <span
-                                  key={`${idx}-${tIdx}`}
-                                  className={styles[`demo__token--${token.type}`]}
-                                >
-                                  {token.text}
-                                </span>
-                              ))}
+              <div className={styles.demo__split}>
+                <div
+                  className={`${styles['demo__code-pane']} ${
+                    mobilePane === 'code' ? styles['demo__pane--visible'] : ''
+                  }`}
+                >
+                  <div className={styles['demo__pane-head']}>
+                    <span>{template.filename}</span>
+                    <span>React Email</span>
+                  </div>
+                  <pre className={styles.demo__pre}>
+                    <code>
+                      {template.codeLines.map((tokens, idx) => (
+                        <span key={`${template.id}-${idx}`} className={styles.demo__line}>
+                          <span className={styles['demo__line-num']}>{idx + 1}</span>
+                          <span>
+                            {tokens.length === 0
+                              ? '\u00A0'
+                              : tokens.map((token, tIdx) => (
+                                  <span
+                                    key={`${idx}-${tIdx}`}
+                                    className={styles[`demo__token--${token.type}`]}
+                                  >
+                                    {token.text}
+                                  </span>
+                                ))}
+                          </span>
                         </span>
-                      </span>
-                    ))}
-                  </code>
-                </pre>
-              </div>
-
-              <div
-                className={`${styles['demo__preview-pane']} ${
-                  mobilePane === 'preview' ? styles['demo__pane--visible'] : ''
-                }`}
-              >
-                <div className={styles['demo__email-meta']}>
-                  <span>From: {template.from}</span>
-                  <strong>Subject: {template.subject}</strong>
+                      ))}
+                    </code>
+                  </pre>
                 </div>
 
-                <div className={styles.demo__canvas}>
-                  <div
-                    className={`${styles['demo__email-card']} ${
-                      previewWidth === 'mobile' ? styles['demo__email-card--mobile'] : ''
-                    } ${previewTheme === 'dark' ? styles['demo__email-card--dark'] : ''}`}
-                  >
-                    <span className={styles['demo__email-eyebrow']}>{template.eyebrow}</span>
-                    <h3 className={styles['demo__email-heading']}>{template.heading}</h3>
-                    <p className={styles['demo__email-body']}>{template.body}</p>
-                    {template.codeBox && (
-                      <div className={styles['demo__email-codebox']}>{template.codeBox}</div>
-                    )}
-                    <div className={styles['demo__email-cta']}>{template.cta}</div>
+                <div
+                  className={`${styles['demo__preview-pane']} ${
+                    mobilePane === 'preview' ? styles['demo__pane--visible'] : ''
+                  }`}
+                >
+                  <div className={styles['demo__email-meta']}>
+                    <div className={styles['demo__email-meta-top']}>
+                      <span>From: {template.from}</span>
+                      <span className={styles['demo__dkim-badge']}>
+                        <ShieldCheck size={12} />
+                        DKIM Verified
+                      </span>
+                    </div>
+                    <strong>Subject: {template.subject}</strong>
+                  </div>
+
+                  <div className={styles.demo__canvas}>
+                    <div
+                      className={`${styles['demo__email-card']} ${
+                        previewWidth === 'mobile' ? styles['demo__email-card--mobile'] : ''
+                      } ${previewTheme === 'dark' ? styles['demo__email-card--dark'] : ''}`}
+                    >
+                      <span
+                        className={`${styles['demo__email-eyebrow']} ${
+                          previewTheme === 'dark' ? styles['demo__email-eyebrow--dark'] : ''
+                        }`}
+                      >
+                        {template.eyebrow}
+                      </span>
+                      <h3 className={styles['demo__email-heading']}>{template.heading}</h3>
+                      <p className={styles['demo__email-body']}>{template.body}</p>
+                      {template.codeBox && (
+                        <div className={styles['demo__email-codebox']}>{template.codeBox}</div>
+                      )}
+                      <div
+                        className={`${styles['demo__email-cta']} ${
+                          previewTheme === 'dark' ? styles['demo__email-cta--dark'] : ''
+                        }`}
+                      >
+                        {template.cta}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

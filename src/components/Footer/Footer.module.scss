@@ -2,10 +2,22 @@
 @use '../../styles/mixins' as *;
 
 .footer {
+  position: relative;
   border-top: 1px solid $color-border-subtle;
   background-color: $color-bg-secondary;
   padding-top: $space-14;
   padding-bottom: $space-10;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: $color-specular-line;
+    pointer-events: none;
+  }
 
   &__container {
     @include container;
@@ -54,7 +66,8 @@
     border-radius: $radius-full;
     border: 1px solid $color-border-subtle;
     background-color: rgba(255, 255, 255, 0.03);
-    font-size: $fs-xs;
+    font-family: $font-mono;
+    font-size: 11px;
     color: $color-text-secondary;
   }
 
@@ -75,18 +88,19 @@
   &__social-link {
     @include flex-center;
     @include focus-ring;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: $radius-md;
     border: 1px solid $color-border-subtle;
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: rgba(255, 255, 255, 0.025);
     color: $color-text-secondary;
-    transition: color $transition-fast, border-color $transition-fast, background-color $transition-fast;
+    transition: color $transition-fast, border-color $transition-fast, background-color $transition-fast, transform $transition-fast;
 
     &:hover {
       color: $color-text-primary;
       border-color: $color-border-strong;
-      background-color: rgba(255, 255, 255, 0.07);
+      background-color: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
     }
   }
 

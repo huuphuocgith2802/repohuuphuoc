@@ -22,12 +22,23 @@
     inset: 0;
     pointer-events: none;
     background-image:
-      radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 70%),
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 64px 64px, 64px 64px;
+      linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    background-size: 64px 64px;
     mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 40%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 40%, transparent 100%);
+  }
+
+  &__spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 70% 42% at 50% 0%,
+      $glow-ambient-silver 0%,
+      rgba(56, 189, 248, 0.06) 35%,
+      transparent 70%
+    );
   }
 
   &__container {
@@ -60,15 +71,27 @@
   &__badge {
     @include flex-center;
     @include focus-ring;
+    position: relative;
+    overflow: hidden;
     gap: $space-2;
     padding: 5px $space-3 5px 6px;
     margin-bottom: $space-6;
     border-radius: $radius-full;
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgba(255, 255, 255, 0.045);
     border: 1px solid $color-border-default;
     font-size: $fs-xs;
     color: $color-text-secondary;
     transition: border-color $transition-fast, background-color $transition-fast;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      animation: shimmerSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
 
     &:hover {
       border-color: $color-border-strong;
@@ -97,28 +120,21 @@
   }
 
   &__title {
-    @include gradient-text(#ffffff, rgba(255, 255, 255, 0.68));
-    font-size: 2.5rem;
-    font-weight: $fw-semibold;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+    @include display-heading(3.15rem, 4.4rem, 5.4rem);
     margin-bottom: $space-5;
-    max-width: 14ch;
+    max-width: 11ch;
+    letter-spacing: -0.025em;
+  }
 
-    @include respond-to(tablet) {
-      font-size: 3.5rem;
-    }
-
-    @include respond-to(desktop) {
-      font-size: 4.35rem;
-    }
+  &__title-em {
+    font-style: italic;
   }
 
   &__subtitle {
     font-size: $fs-base;
     line-height: $lh-relaxed;
     color: $color-text-secondary;
-    max-width: 52ch;
+    max-width: 50ch;
     margin-bottom: $space-8;
 
     @include respond-to(tablet-up) {
@@ -139,14 +155,26 @@
     }
   }
 
+  &__cta-arrow {
+    transition: transform $transition-fast;
+  }
+
   &__cta--primary {
     @include button-primary;
     padding: $space-3 $space-6;
+
+    &:hover .hero__cta-arrow {
+      transform: translateX(3px);
+    }
   }
 
   &__cta--secondary {
     @include button-secondary;
     padding: $space-3 $space-6;
+
+    &:hover .hero__cta-arrow {
+      transform: translateX(3px);
+    }
   }
 
   &__note {
@@ -157,52 +185,126 @@
   &__visual {
     @include flex-center;
     position: relative;
-    min-height: 240px;
+    min-height: 250px;
+    cursor: grab;
 
     @include respond-to(tablet) {
-      min-height: 300px;
+      min-height: 320px;
     }
 
     @include respond-to(desktop) {
-      min-height: 360px;
+      min-height: 390px;
     }
   }
 
   &__glow {
     position: absolute;
-    width: 300px;
-    height: 300px;
+    width: 310px;
+    height: 310px;
     border-radius: 50%;
     background: radial-gradient(
       circle at 50% 45%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(56, 189, 248, 0.08) 38%,
-      rgba(0, 0, 0, 0) 70%
+      rgba(255, 255, 255, 0.16) 0%,
+      $glow-ambient-cyan 38%,
+      transparent 70%
     );
-    filter: blur(22px);
+    filter: blur(26px);
     animation: pulseGlow 6s ease-in-out infinite;
     pointer-events: none;
 
     @include respond-to(desktop) {
-      width: 380px;
-      height: 380px;
+      width: 400px;
+      height: 400px;
     }
   }
 
+  &__orbit {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+    animation: orbitPulse 8s ease-in-out infinite;
+
+    @include respond-to(desktop) {
+      width: 320px;
+      height: 320px;
+    }
+  }
+
+  &__pill--top {
+    display: none;
+    position: absolute;
+    top: $space-4;
+    right: $space-2;
+    z-index: 2;
+    align-items: center;
+    gap: $space-2;
+    padding: 6px $space-3;
+    border-radius: $radius-full;
+    background-color: rgba(11, 11, 14, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid $color-border-default;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-secondary;
+    box-shadow: $shadow-card;
+
+    @include respond-to(tablet-up) {
+      display: inline-flex;
+    }
+  }
+
+  &__pill--bottom {
+    display: none;
+    position: absolute;
+    bottom: $space-5;
+    left: $space-2;
+    z-index: 2;
+    align-items: center;
+    gap: 6px;
+    padding: 6px $space-3;
+    border-radius: $radius-full;
+    background-color: rgba(11, 11, 14, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid $color-border-default;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-secondary;
+    box-shadow: $shadow-card;
+
+    @include respond-to(tablet-up) {
+      display: inline-flex;
+    }
+  }
+
+  &__pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: $color-accent-emerald;
+    animation: statusPulse 2.4s ease-out infinite;
+  }
+
+  &__pill-icon {
+    color: $color-accent-cyan;
+  }
+
   &__stage {
-    --cube-size: 132px;
-    --cube-half: 66px;
-    perspective: 900px;
+    --cube-size: 136px;
+    --cube-half: 68px;
+    perspective: 950px;
     animation: floatCube 6s ease-in-out infinite;
 
     @include respond-to(tablet) {
-      --cube-size: 162px;
-      --cube-half: 81px;
+      --cube-size: 168px;
+      --cube-half: 84px;
     }
 
     @include respond-to(desktop) {
-      --cube-size: 192px;
-      --cube-half: 96px;
+      --cube-size: 198px;
+      --cube-half: 99px;
     }
   }
 
@@ -211,12 +313,8 @@
     width: var(--cube-size);
     height: var(--cube-size);
     transform-style: preserve-3d;
-    transform: rotateX(-30deg) rotateY(40deg);
-    transition: transform $transition-base;
-
-    &:hover {
-      transform: rotateX(-24deg) rotateY(48deg) scale(1.03);
-    }
+    transform: rotateX(var(--rx, -28deg)) rotateY(var(--ry, 38deg));
+    transition: transform 220ms ease-out;
   }
 
   &__face {
@@ -225,38 +323,38 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: 4px;
-    padding: 4px;
+    gap: 5px;
+    padding: 5px;
     background-color: #050507;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
     backface-visibility: hidden;
   }
 
   &__face--top {
     transform: rotateX(90deg) translateZ(var(--cube-half));
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(20, 20, 26, 0.95));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(20, 20, 26, 0.96));
   }
 
   &__face--left {
     transform: rotateY(-90deg) translateZ(var(--cube-half));
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 10, 14, 0.98));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(10, 10, 14, 0.98));
   }
 
   &__face--right {
     transform: translateZ(var(--cube-half));
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(6, 6, 9, 0.98));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(6, 6, 9, 0.98));
   }
 
   &__tile {
-    border-radius: 5px;
+    border-radius: 6px;
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(16, 16, 20, 0.92) 55%,
-      rgba(255, 255, 255, 0.04) 100%
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(16, 16, 21, 0.94) 55%,
+      rgba(255, 255, 255, 0.05) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset;
   }
 }

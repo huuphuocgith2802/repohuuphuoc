@@ -49,7 +49,7 @@ export default function Footer() {
         <div className={styles.footer__grid}>
           <div className={styles.footer__brand}>
             <a href="#hero" className={styles.footer__logo}>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" fill="#ffffff" />
                 <path
                   d="M7.5 7.5h5.2c1.9 0 3.1 1.1 3.1 2.7 0 1.3-.8 2.2-2.1 2.5l2.3 3.8h-2.3l-2-3.4H9.6v3.4H7.5V7.5zm2.1 1.7v2.3h2.9c.8 0 1.3-.4 1.3-1.15 0-.75-.5-1.15-1.3-1.15H9.6z"
@@ -67,7 +67,7 @@ export default function Footer() {
 
             <div className={styles.footer__status}>
               <span className={styles['footer__status-dot']} aria-hidden="true" />
-              <span>All systems normal</span>
+              <span>All systems normal &middot; 99.99%</span>
             </div>
 
             <div className={styles.footer__socials}>

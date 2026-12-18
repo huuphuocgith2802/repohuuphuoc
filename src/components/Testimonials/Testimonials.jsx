@@ -1,3 +1,4 @@
+import { Quote } from 'lucide-react';
 import styles from './Testimonials.module.scss';
 
 const TESTIMONIAL_ITEMS = [
@@ -57,6 +58,12 @@ const TESTIMONIAL_ITEMS = [
   },
 ];
 
+function handleSpotlightMove(event) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+}
+
 export default function Testimonials() {
   return (
     <section id="testimonials" className={styles.testimonials}>
@@ -72,10 +79,17 @@ export default function Testimonials() {
 
         <div className={styles.testimonials__grid}>
           {TESTIMONIAL_ITEMS.map((item) => (
-            <article key={item.id} className={styles.testimonials__card}>
-              <blockquote className={styles.testimonials__quote}>
-                &ldquo;{item.quote}&rdquo;
-              </blockquote>
+            <article
+              key={item.id}
+              className={styles.testimonials__card}
+              onMouseMove={handleSpotlightMove}
+            >
+              <div className={styles.testimonials__top}>
+                <Quote size={18} className={styles['testimonials__quote-mark']} aria-hidden="true" />
+                <blockquote className={styles.testimonials__quote}>
+                  &ldquo;{item.quote}&rdquo;
+                </blockquote>
+              </div>
 
               <div className={styles.testimonials__author}>
                 <span

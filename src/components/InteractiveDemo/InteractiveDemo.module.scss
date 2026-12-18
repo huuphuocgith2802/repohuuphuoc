@@ -8,6 +8,10 @@
     @include container;
   }
 
+  &__icon-tile {
+    @include icon-tile;
+  }
+
   &__header {
     text-align: center;
     max-width: 62ch;
@@ -26,20 +30,8 @@
   }
 
   &__title {
-    @include gradient-text(#ffffff, rgba(255, 255, 255, 0.65));
-    font-size: $fs-3xl;
-    font-weight: $fw-semibold;
-    letter-spacing: $tracking-tight;
-    line-height: $lh-tight;
+    @include display-heading(2.35rem, 3.15rem, 3.85rem);
     margin-bottom: $space-4;
-
-    @include respond-to(tablet) {
-      font-size: $fs-4xl;
-    }
-
-    @include respond-to(desktop) {
-      font-size: $fs-5xl;
-    }
   }
 
   &__subtitle {
@@ -133,12 +125,47 @@
     border-color: $color-border-strong;
   }
 
+  &__shell {
+    position: relative;
+  }
+
+  &__glow {
+    position: absolute;
+    inset: -20px 8%;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, $glow-ambient-cyan, transparent 70%);
+    filter: blur(28px);
+    pointer-events: none;
+  }
+
   &__window {
+    position: relative;
+    z-index: $z-base;
     border-radius: $radius-xl;
     border: 1px solid $color-border-default;
     background-color: $color-surface-code;
     box-shadow: $shadow-elevated;
     overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: $color-specular-line;
+      pointer-events: none;
+    }
+  }
+
+  &__loading-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $color-accent-emerald, transparent);
+    animation: shimmerSweep 0.6s linear infinite;
   }
 
   &__bar {
@@ -221,6 +248,10 @@
     }
   }
 
+  &__spinner {
+    animation: spinIcon 0.8s linear infinite;
+  }
+
   &__code {
     overflow-x: auto;
     padding: $space-5 $space-4;
@@ -266,15 +297,21 @@
   &__response {
     padding: $space-4 $space-5;
     border-top: 1px solid $color-border-subtle;
-    background-color: rgba(16, 185, 129, 0.04);
+    background-color: rgba(16, 185, 129, 0.045);
     animation: fadeUp 200ms ease-out;
+  }
+
+  &__response-top {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-bottom: $space-2;
   }
 
   &__response-meta {
     display: flex;
     align-items: center;
     gap: $space-2;
-    margin-bottom: $space-2;
   }
 
   &__status-ok {
@@ -296,7 +333,6 @@
   &__response-json {
     font-family: $font-mono;
     font-size: $fs-xs;
-    color: $color-text-secondary;
     overflow-x: auto;
   }
 
@@ -420,7 +456,7 @@
   &__email-meta {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     padding: $space-3 $space-5;
     border-bottom: 1px solid $color-border-subtle;
     font-size: $fs-xs;
@@ -430,6 +466,23 @@
       color: $color-text-primary;
       font-weight: $fw-medium;
     }
+  }
+
+  &__email-meta-top {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__dkim-badge {
+    @include flex-center;
+    gap: 4px;
+    padding: 2px $space-2;
+    border-radius: $radius-full;
+    background-color: $color-accent-emerald-soft;
+    color: $color-accent-emerald;
+    font-family: $font-mono;
+    font-size: 11px;
   }
 
   &__canvas {
@@ -460,7 +513,7 @@
   }
 
   &__email-card--dark {
-    background-color: #121216;
+    background-color: #121217;
     color: #f4f4f5;
     border-color: rgba(255, 255, 255, 0.14);
   }
@@ -472,6 +525,10 @@
     letter-spacing: 0.08em;
     color: #2563eb;
     margin-bottom: $space-2;
+  }
+
+  &__email-eyebrow--dark {
+    color: $color-accent-cyan;
   }
 
   &__email-heading {
@@ -508,5 +565,16 @@
     color: #ffffff;
     font-size: $fs-xs;
     font-weight: $fw-semibold;
+  }
+
+  &__email-cta--dark {
+    background-color: #ffffff;
+    color: #09090b;
+  }
+}
+
+@keyframes spinIcon {
+  to {
+    transform: rotate(360deg);
   }
 }

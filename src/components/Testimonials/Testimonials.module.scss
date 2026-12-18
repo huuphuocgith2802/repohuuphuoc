@@ -26,20 +26,8 @@
   }
 
   &__title {
-    @include gradient-text(#ffffff, rgba(255, 255, 255, 0.65));
-    font-size: $fs-3xl;
-    font-weight: $fw-semibold;
-    letter-spacing: $tracking-tight;
-    line-height: $lh-tight;
+    @include display-heading(2.35rem, 3.15rem, 3.85rem);
     margin-bottom: $space-4;
-
-    @include respond-to(tablet) {
-      font-size: $fs-4xl;
-    }
-
-    @include respond-to(desktop) {
-      font-size: $fs-5xl;
-    }
   }
 
   &__subtitle {
@@ -73,6 +61,20 @@
     flex-direction: column;
     justify-content: space-between;
     gap: $space-6;
+
+    &:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__quote-mark {
+    color: rgba(255, 255, 255, 0.18);
   }
 
   &__quote {
